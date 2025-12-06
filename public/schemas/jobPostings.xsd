@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  
+  <!-- Root element -->
+  <xs:element name="jobPostings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="jobPosting" type="jobPostingType" minOccurs="0" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <!-- Pagination attributes -->
+      <xs:attribute name="currentPage" type="xs:positiveInteger" use="optional"/>
+      <xs:attribute name="pageSize" type="xs:positiveInteger" use="optional"/>
+      <xs:attribute name="totalItems" type="xs:nonNegativeInteger" use="optional"/>
+      <xs:attribute name="totalPages" type="xs:nonNegativeInteger" use="optional"/>
+      <xs:attribute name="hasNextPage" type="xs:boolean" use="optional"/>
+      <xs:attribute name="hasPreviousPage" type="xs:boolean" use="optional"/>
+    </xs:complexType>
+  </xs:element>
+
+  <!-- Job posting type -->
+  <xs:complexType name="jobPostingType">
+    <xs:sequence>
+      <xs:element name="id" type="xs:string"/>
+      <xs:element name="title" type="xs:string"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="url" type="xs:anyURI"/>
+      <xs:element name="createdAt" type="xs:dateTime"/>
+      <xs:element name="updatedAt" type="xs:dateTime"/>
+      <xs:element name="baseSalary" type="xs:string" minOccurs="0"/>
+      <xs:element name="jobBenefits" type="xs:string" minOccurs="0"/>
+      <xs:element name="datePosted" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="educationRequirements" type="xs:string" minOccurs="0"/>
+      <xs:element name="employmentType" type="xs:string" minOccurs="0"/>
+      <xs:element name="experienceRequirements" type="xs:string" minOccurs="0"/>
+      <xs:element name="incentiveCompensation" type="xs:string" minOccurs="0"/>
+      <xs:element name="industry" type="xs:string" minOccurs="0"/>
+      <xs:element name="jobLocation" type="jobLocationType" minOccurs="0"/>
+      <xs:element name="occupationalCategory" type="xs:string" minOccurs="0"/>
+      <xs:element name="qualifications" type="xs:string" minOccurs="0"/>
+      <xs:element name="responsibilities" type="xs:string" minOccurs="0"/>
+      <xs:element name="salaryCurrency" type="xs:string" minOccurs="0"/>
+      <xs:element name="skills" type="xs:string" minOccurs="0"/>
+      <xs:element name="specialCommitments" type="xs:string" minOccurs="0"/>
+      <xs:element name="workHours" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Job location type -->
+  <xs:complexType name="jobLocationType">
+    <xs:sequence>
+      <xs:element name="addressLocality" type="xs:string" minOccurs="0"/>
+      <xs:element name="addressRegion" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+
+
+
